@@ -1,0 +1,10 @@
+{
+  "version": "2.3.5",
+  "build": "41",
+  "commit": "0e14241614b98d9e1840c36c0c0036f52ceb1472",
+  "run": "51143429978",
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "minimum_ios": "16.0",
+  "signed": false,
+  "note": "Sign with your own tool before installing."
+}

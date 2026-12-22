@@ -1,0 +1,33 @@
+=== dispatch #1 02:59:08
+  run 51142861388
+  02:59:24 status=pending
+  03:00:09 status=pending
+  03:00:20 queued > 60s -> cancel and retry
+=== dispatch #2 03:00:25
+  run 51143141621
+  03:00:32 status=queued
+  03:01:08 status=queued
+  03:01:35 queued > 60s -> cancel and retry
+=== dispatch #3 03:01:39
+  run 51143429978
+  03:01:47 status=queued
+  03:01:53 IN PROGRESS (runner acquired after 6s)
+  03:02:19 status=in_progress
+  03:02:55 status=in_progress
+  03:03:29 status=in_progress
+  03:04:03 status=in_progress
+  03:04:42 status=in_progress
+  03:05:15 status=in_progress
+  03:05:46 status=in_progress
+  03:06:27 status=in_progress
+  03:07:03 status=in_progress
+  03:07:36 status=in_progress
+  03:08:09 status=in_progress
+  03:08:42 status=in_progress
+  03:09:18 status=in_progress
+  03:09:53 status=in_progress
+  03:10:25 status=in_progress
+  03:10:43 completed conclusion=success
+ARTIFACT 17584730230 iPadn-build-diagnostics 49471 https://api.github.com/repos/soci-art/ipadn/actions/artifacts/17584730230/zip
+ARTIFACT 17583192440 iPadn-unsigned-ipa 102689790 https://api.github.com/repos/soci-art/ipadn/actions/artifacts/17583192440/zip
+RUN_OK 51143429978
