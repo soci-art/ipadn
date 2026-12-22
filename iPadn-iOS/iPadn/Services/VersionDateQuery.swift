@@ -9,12 +9,19 @@ struct VersionDateRange: Equatable {
     init?(from: Date, through: Date, calendar: Calendar = .current) {
         let start = calendar.startOfDay(for: from)
         let last = calendar.startOfDay(for: through)
-        guard start <= last, let end = calendar.date(byAdding: .day, value: 1, to: last) else { return nil }
+        guard start.timeIntervalSinceReferenceDate <= last.timeIntervalSinceReferenceDate,
+              let end = calendar.date(byAdding: .day, value: 1, to: last) else { return nil }
         self.start = start
         self.endExclusive = end
     }
 
-    func contains(_ date: Date) -> Bool { date >= start && date < endExclusive }
+    func contains(_ date: Date) -> Bool {
+        // Compare epoch doubles: Swift's Date `<=` / `>=` operators are weak-imported
+        // Foundation symbols that resolve to NULL on iOS 27.2 and crash on call.
+        let value = date.timeIntervalSinceReferenceDate
+        return value >= start.timeIntervalSinceReferenceDate
+            && value < endExclusive.timeIntervalSinceReferenceDate
+    }
 }
 
 /// An explicit, cancellable scan: IDs are not chronological date boundaries.
